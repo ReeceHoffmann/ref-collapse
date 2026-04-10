@@ -1,0 +1,32 @@
+[tools]
+python = "3.13.2"
+uv = "latest"
+
+[tasks.test]
+description = "Run the test suite inside Docker (requires cd-hit-est)"
+run = ["docker build --target test -t ref-collapse-test .", "docker run --rm ref-collapse-test"]
+
+[tasks.lint]
+description = "Lint with ruff"
+run = "uv run ruff check src/ tests/"
+
+[tasks.format]
+description = "Format with ruff"
+run = "uv run ruff format src/ tests/"
+
+[tasks.format-check]
+description = "Check formatting (no writes)"
+run = "uv run ruff format --check src/ tests/"
+
+[tasks.check]
+description = "Run lint + tests"
+depends = ["lint", "test", "format-check"]
+
+[tasks.docker-build]
+description = "Build the Docker image (runtime stage)"
+run = "docker build --target runtime -t ref-collapse ."
+
+[tasks.docker-run]
+description = "Run the program via Docker (pass args after --)"
+run = "bash scripts/docker-run.sh {{arg(var=true, name='args')}}"
+
