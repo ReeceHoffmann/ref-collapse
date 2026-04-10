@@ -1,0 +1,9 @@
+CLAUDE.md
+data
+.idea
+.claude
+work
+backup_results
+results
+
+**/__pycache__/
