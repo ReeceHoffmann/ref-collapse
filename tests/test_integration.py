@@ -12,6 +12,7 @@ from ref_collapse.collapse import run_collapse
 # Sequence constants
 # ---------------------------------------------------------------------------
 
+
 def _make_seq(seed: str, length: int = 500) -> str:
     """Deterministic, non-low-complexity DNA sequence from a seed string."""
     bases = "ATCG"
@@ -30,6 +31,7 @@ SEQ_D = _make_seq("integration-D")  # otu-stable: distinct non-default isolate
 # ---------------------------------------------------------------------------
 # Reference builder
 # ---------------------------------------------------------------------------
+
 
 def _make_seq_entry(seq_id: str, sequence: str, segment: str) -> dict:
     return {
@@ -111,6 +113,7 @@ def _make_reference() -> dict:
 # Helpers
 # ---------------------------------------------------------------------------
 
+
 def _write_gz(path: Path, data: dict) -> None:
     with gzip.open(path, "wb") as f:
         f.write(json.dumps(data).encode())
@@ -125,13 +128,16 @@ def _parse_total_reads(summary_path: Path) -> int:
 
 
 def _expected_fragments(n_seqs: int, seq_len: int = 500) -> int:
-    """Expected fragment count using art_illumina's formula: floor(seq_len / read_len) × fold."""
+    """Expected fragment count using art_illumina's formula: floor(seq_len / read_len) ×
+    fold.
+    """
     return (seq_len // 75) * 20 * n_seqs
 
 
 # ---------------------------------------------------------------------------
 # Integration test
 # ---------------------------------------------------------------------------
+
 
 def test_full_pipeline(tmp_path):
     ref = _make_reference()

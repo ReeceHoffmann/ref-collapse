@@ -21,7 +21,9 @@ def test_collapse_defaults():
 
 
 def test_collapse_results_dir_long():
-    ns = parse_args(["collapse", "--source-ref", "ref.json.gz", "--results-dir", "/out"])
+    ns = parse_args(
+        ["collapse", "--source-ref", "ref.json.gz", "--results-dir", "/out"]
+    )
     assert ns.results_dir == "/out"
 
 
@@ -43,7 +45,9 @@ def test_collapse_output_short():
 
 
 def test_collapse_work_dir_long():
-    ns = parse_args(["collapse", "--source-ref", "ref.json.gz", "--work-dir", "/tmp/out"])
+    ns = parse_args(
+        ["collapse", "--source-ref", "ref.json.gz", "--work-dir", "/tmp/out"]
+    )
     assert ns.work_dir == "/tmp/out"
 
 
